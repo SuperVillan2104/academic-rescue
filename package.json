@@ -1,0 +1,16 @@
+{
+  "name": "academic-rescue",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.11.2",
+  "scripts": {
+    "dev:web": "pnpm --filter ./apps/web dev",
+    "build:web": "pnpm --filter ./apps/web build",
+    "dev:ext": "pnpm --filter ./apps/extension dev",
+    "build:ext": "pnpm --filter ./apps/extension build",
+    "typecheck": "pnpm -r --if-present run typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

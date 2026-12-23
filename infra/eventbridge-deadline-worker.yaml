@@ -1,0 +1,45 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Amazon EventBridge Scheduler rule invoking the Academic Rescue deadline-worker
+  AWS Lambda every 15 minutes (replaces Supabase pg_cron in Amplify Gen 3).
+
+Parameters:
+  DeadlineWorkerLambdaArn:
+    Type: String
+    Description: ARN of the deployed deadline-worker AWS Lambda function.
+  Region:
+    Type: String
+    Default: ap-south-1
+
+Resources:
+  DeadlineWorkerSchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: scheduler.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: InvokeDeadlineWorkerLambda
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !Ref DeadlineWorkerLambdaArn
+
+  DeadlineWorkerSchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: academic-rescue-deadline-worker
+      Description: Invokes deadline-worker every 15 minutes to sync Classroom and flag AT_RISK assignments.
+      ScheduleExpression: rate(15 minutes)
+      FlexibleTimeWindow:
+        Mode: 'OFF'
+      Target:
+        Arn: !Ref DeadlineWorkerLambdaArn
+        RoleArn: !GetAtt DeadlineWorkerSchedulerRole.Arn
+        Input: '{"source":"eventbridge-scheduler"}'

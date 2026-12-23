@@ -1,0 +1,30 @@
+{
+  "name": "academic-rescue",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "pnpm install --frozen-lockfile",
+    "build": "pnpm run build:web",
+    "output_directory": "apps/web/dist"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Academic Rescue",
+      "emailAndPassword": {
+        "enabled": false
+      },
+      "trustedOrigins": [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+      ],
+      "socialProviders": {
+        "google": {
+          "clientId": "${env:GOOGLE_CLIENT_ID}",
+          "clientSecret": "${env:GOOGLE_CLIENT_SECRET}"
+        }
+      }
+    }
+  }
+}

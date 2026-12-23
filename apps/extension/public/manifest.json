@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Academic Rescue",
+  "version": "0.1.0",
+  "description": "Proactive AI Academic Rescue companion for Google Classroom.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://classroom.google.com/*",
+    "http://localhost:5173/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Academic Rescue"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost:5173/*"],
+      "js": ["content/authBridge.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://classroom.google.com/*"],
+      "js": ["content/classroomInjector.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
